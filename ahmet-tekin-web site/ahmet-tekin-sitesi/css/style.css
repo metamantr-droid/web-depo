@@ -1,0 +1,962 @@
+/* ==========================================================
+   Ahmet Tekin portfolyo
+   1. Temel  2. Üst menü  3. Ortak parçalar  4. Ana sayfa
+   5. Hakkımda  6. Projelerim  7. İletişim  8. Ekran, hareket, baskı
+   ========================================================== */
+
+/* 1. Temel ------------------------------------------------- */
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+2000-206F, U+20AC, U+2122;
+}
+@font-face {
+  font-family: "Archivo";
+  src: url("../fonts/archivo-latin-ext.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 62% 125%;
+  font-display: swap;
+  unicode-range: U+0100-0130, U+0132-0151, U+0154-02BA, U+1E00-1E9F;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0f1c30;
+  --surface: #172942;
+  --line: #334d72;
+  --text: #e8eef6;
+  --muted: #a8b9cf;
+  --amber: #f2b544;
+  --on-amber: #14223a;
+  --accent-text: #f2b544;
+  --error: #ff9e8c;
+  --image-dark: 12 24 41;
+  --radius: 4px;
+  --space-section: clamp(4rem, 9vw, 7.5rem);
+}
+:root[data-theme="light"] {
+  color-scheme: light;
+  --bg: #eef2f7;
+  --surface: #ffffff;
+  --line: #b4c2d4;
+  --text: #14223a;
+  --muted: #4a5c75;
+  --accent-text: #825200;
+  --error: #b3261e;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+html {
+  scroll-padding-top: 6rem;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: "Archivo", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.6;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  line-height: 1.15;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.1rem, 5.2vw, 4.25rem);
+  font-weight: 650;
+  font-stretch: 116%;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+}
+h2 {
+  font-size: clamp(1.5rem, 2.8vw, 2.25rem);
+  font-weight: 620;
+  font-stretch: 112%;
+  letter-spacing: -0.01em;
+}
+h3 {
+  font-size: 1.2rem;
+  font-weight: 620;
+}
+p {
+  max-width: 66ch;
+}
+a {
+  color: inherit;
+}
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img {
+  height: auto;
+}
+button,
+input,
+select,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+:focus-visible {
+  outline: 3px solid var(--accent-text);
+  outline-offset: 3px;
+}
+[hidden] {
+  display: none !important;
+}
+.container {
+  width: min(100% - 2.5rem, 76rem);
+  margin-inline: auto;
+}
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 20;
+  padding: 0.6rem 1rem;
+  background: var(--amber);
+  color: var(--on-amber);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* 2. Üst menü ---------------------------------------------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: var(--bg);
+  border-bottom: 1px solid var(--line);
+  view-transition-name: site-header;
+}
+.header-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  min-height: 4.5rem;
+}
+.brand {
+  margin-right: auto;
+  font-size: 1.2rem;
+  font-weight: 700;
+  font-stretch: 116%;
+  text-decoration: none;
+}
+.site-nav ul {
+  display: flex;
+  gap: 2rem;
+}
+.site-nav a {
+  display: block;
+  padding: 0.6rem 0;
+  border-bottom: 2px solid transparent;
+  color: var(--muted);
+  font-weight: 500;
+  text-decoration: none;
+}
+.site-nav a:hover {
+  color: var(--text);
+}
+.site-nav a[aria-current="page"] {
+  color: var(--text);
+  border-color: var(--amber);
+}
+.icon-button {
+  display: grid;
+  place-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.icon-button:hover {
+  border-color: var(--accent-text);
+}
+.icon-button svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+}
+.icon-button svg path {
+  fill: currentColor;
+}
+.menu-toggle {
+  display: none;
+  gap: 7px;
+}
+.menu-toggle span {
+  width: 1.25rem;
+  height: 2px;
+  background: currentColor;
+  transition: transform 0.2s;
+}
+.menu-toggle[aria-expanded="true"] span:first-child {
+  transform: translateY(4.5px) rotate(45deg);
+}
+.menu-toggle[aria-expanded="true"] span:last-child {
+  transform: translateY(-4.5px) rotate(-45deg);
+}
+
+/* 3. Ortak parçalar ---------------------------------------- */
+.section {
+  margin-top: var(--space-section);
+}
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem 2rem;
+  margin-bottom: 2rem;
+}
+.page-head {
+  padding-block: clamp(3rem, 7vw, 6rem) clamp(2rem, 4vw, 3.5rem);
+}
+.page-head h1 {
+  max-width: 19ch;
+}
+.button {
+  display: inline-block;
+  padding: 0.8rem 1.4rem;
+  background: var(--amber);
+  color: var(--on-amber);
+  border: 1px solid var(--amber);
+  border-radius: var(--radius);
+  font-weight: 650;
+  text-align: center;
+  text-decoration: none;
+}
+.button:hover {
+  background: #ffc75f;
+}
+.button-quiet {
+  background: none;
+  border-color: var(--line);
+  color: var(--text);
+}
+.button-quiet:hover {
+  background: var(--surface);
+  border-color: var(--accent-text);
+}
+.button-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+.text-link {
+  color: var(--accent-text);
+  font-weight: 600;
+  text-underline-offset: 0.3em;
+  text-decoration-thickness: 1px;
+}
+.text-link:hover {
+  text-decoration-thickness: 3px;
+}
+
+.project-visual {
+  position: relative;
+  overflow: hidden;
+  background: rgb(var(--image-dark));
+  border-radius: var(--radius);
+}
+.project-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.project-visual figcaption {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 5rem 1.4rem 1.2rem;
+  background: linear-gradient(
+    transparent,
+    rgb(var(--image-dark) / 0.88) 45%,
+    rgb(var(--image-dark))
+  );
+  color: #ffffff;
+  font-size: 1.2rem;
+  font-weight: 620;
+  font-stretch: 108%;
+  line-height: 1.3;
+}
+.project-visual figcaption span {
+  display: block;
+  text-wrap: balance;
+}
+.project-visual figcaption span + span {
+  margin-top: 0.2rem;
+  color: #f2b544;
+}
+
+.cta {
+  margin-top: var(--space-section);
+  background: var(--surface);
+  border-top: 1px solid var(--line);
+}
+.cta-row {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 2rem 4rem;
+  padding-block: clamp(3rem, 6vw, 5rem);
+}
+.cta .button {
+  margin-top: 1.5rem;
+}
+.site-footer {
+  border-top: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+.footer-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 2rem;
+  padding-block: 1.75rem;
+}
+
+.footer-row {
+  align-items: center;
+}
+.social {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 1rem;
+}
+.social-links {
+  display: flex;
+  margin-inline: -0.6rem;
+}
+.social-links a {
+  display: grid;
+  place-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: var(--radius);
+  color: var(--text);
+  touch-action: manipulation;
+  user-select: none;
+}
+.social-links a:hover {
+  color: var(--accent-text);
+}
+.social-links svg {
+  width: 1.35rem;
+  height: 1.35rem;
+  fill: currentColor;
+}
+
+/* 4. Ana sayfa --------------------------------------------- */
+.hero {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr;
+  align-items: end;
+  gap: 2rem 4rem;
+  padding-block: clamp(2.5rem, 5.5vw, 4.5rem) clamp(2.5rem, 4vw, 3.5rem);
+}
+.hero-side p {
+  margin-bottom: 1.5rem;
+  color: var(--muted);
+}
+
+/* Uzmanlıkları projelere bağlayan pano */
+.panel-title {
+  margin-bottom: 1rem;
+  font-size: 1.2rem;
+}
+.panel {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: clamp(2.5rem, 20vw, 17rem);
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+.panel-col {
+  display: grid;
+  grid-auto-rows: 1fr;
+  gap: 0.6rem;
+}
+.panel-col li {
+  display: grid;
+}
+.panel-item {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 3.25rem;
+  padding: 0.5rem 1rem;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  color: var(--text);
+  font-weight: 550;
+  line-height: 1.25;
+  text-align: left;
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    color 0.2s;
+}
+button.panel-item {
+  border-right: 4px solid var(--line);
+}
+a.panel-item {
+  border-left: 4px solid var(--line);
+  color: var(--muted);
+}
+.panel-item:hover {
+  border-color: var(--accent-text);
+}
+.panel-item[aria-pressed="true"] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--on-amber);
+}
+.panel-item.is-linked {
+  border-color: var(--accent-text);
+  color: var(--text);
+}
+.panel-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.panel-wires path {
+  fill: none;
+  stroke: var(--line);
+  stroke-width: 1.5;
+}
+.panel-wires path.is-on {
+  stroke: var(--accent-text);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  animation: connect 0.45s ease-out;
+}
+@keyframes connect {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+.panel-text {
+  grid-column: 1 / -1;
+  min-height: 1.6em;
+  max-width: none;
+  margin-top: 1.25rem;
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2rem 1.5rem;
+}
+.feature {
+  display: block;
+  text-decoration: none;
+}
+.feature .project-visual {
+  aspect-ratio: 4 / 5;
+}
+.feature .project-visual img {
+  object-position: 76% 50%;
+}
+.feature h3 {
+  margin-top: 1rem;
+}
+.feature:hover img {
+  transform: scale(1.06);
+}
+.feature:hover h3 {
+  color: var(--accent-text);
+}
+.process {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  counter-reset: step;
+}
+.process li {
+  position: relative;
+  padding: 1.75rem 1.5rem 0 0;
+  border-top: 2px solid var(--line);
+  counter-increment: step;
+}
+.process li::before {
+  content: counter(step);
+  position: absolute;
+  top: -1.05rem;
+  left: 0;
+  display: grid;
+  place-content: center;
+  width: 2rem;
+  height: 2rem;
+  background: var(--bg);
+  border: 2px solid var(--accent-text);
+  border-radius: 50%;
+  font-size: 0.95rem;
+  font-weight: 700;
+  line-height: 1;
+}
+.process p {
+  margin-top: 0.5rem;
+  color: var(--muted);
+}
+
+/* 5. Hakkımda ---------------------------------------------- */
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.25fr;
+  gap: 1.5rem 5rem;
+}
+.about-text p + p {
+  margin-top: 1.25rem;
+}
+.about-text p {
+  color: var(--muted);
+}
+.lead {
+  font-size: 1.4rem;
+  line-height: 1.45;
+}
+.skills > div {
+  display: grid;
+  grid-template-columns: 1fr 1.6fr;
+  gap: 0.75rem 3rem;
+  padding-block: 1.35rem;
+  border-top: 1px solid var(--line);
+}
+.skills > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+.skills dt {
+  font-size: 1.2rem;
+  font-weight: 620;
+  line-height: 1.3;
+}
+.skills ul {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem 1.5rem;
+  color: var(--muted);
+}
+.education dt {
+  color: var(--muted);
+  font-size: inherit;
+  font-weight: 500;
+}
+.education dd {
+  font-size: 1.2rem;
+  font-weight: 620;
+  line-height: 1.3;
+}
+.interests {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.25rem 4rem;
+}
+.interests p {
+  margin-top: 0.4rem;
+  color: var(--muted);
+}
+
+/* 6. Projelerim -------------------------------------------- */
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+.filters button {
+  min-height: 2.75rem;
+  padding: 0.45rem 1rem;
+  background: none;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  font-size: 0.98rem;
+}
+.filters button:hover {
+  border-color: var(--accent-text);
+}
+.filters button[aria-pressed="true"] {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--on-amber);
+  font-weight: 620;
+}
+.filter-count {
+  margin-block: 1rem 1.5rem;
+  color: var(--muted);
+}
+.project-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.75rem;
+}
+.project-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  transition:
+    border-color 0.25s,
+    transform 0.25s,
+    box-shadow 0.25s;
+}
+.project-card:hover,
+.project-card:target {
+  border-color: var(--accent-text);
+}
+.project-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgb(5 12 24 / 0.35);
+}
+.project-card:hover img {
+  transform: scale(1.06);
+}
+.project-card .project-visual {
+  aspect-ratio: 16 / 10;
+  border-radius: 0;
+}
+.project-body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 1.6rem;
+}
+.project-body h2 {
+  font-size: 1.45rem;
+}
+.project-en {
+  margin-top: -0.7rem;
+  color: var(--muted);
+}
+.project-body .text-link {
+  margin-top: auto;
+}
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+.tags li {
+  padding: 0.2rem 0.65rem;
+  background: var(--bg);
+  border-radius: var(--radius);
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+.project-body summary {
+  padding-block: 0.3rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.project-body details ol {
+  padding: 0.4rem 0 0 1.3rem;
+  color: var(--muted);
+  list-style: decimal;
+}
+
+/* 7. İletişim ---------------------------------------------- */
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 3rem 5rem;
+  padding-bottom: var(--space-section);
+}
+.contact-form {
+  display: grid;
+  gap: 1.4rem;
+}
+.field label {
+  display: block;
+  margin-bottom: 0.4rem;
+  font-weight: 600;
+}
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 3.1rem;
+  padding: 0.7rem 0.9rem;
+  background: var(--surface);
+  border: 1px solid var(--muted);
+  border-radius: var(--radius);
+}
+.field textarea {
+  display: block;
+  resize: vertical;
+}
+.field [aria-invalid="true"] {
+  border: 2px solid var(--error);
+}
+.field-error {
+  margin-top: 0.4rem;
+  color: var(--error);
+  font-weight: 550;
+}
+.contact-form .button {
+  justify-self: start;
+}
+.contact-form .button:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.form-status {
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  border-left: 4px solid var(--amber);
+}
+.form-status.is-error {
+  border-color: var(--error);
+}
+.contact-aside h2 {
+  font-size: 1.3rem;
+}
+.contact-links {
+  margin-block: 0.75rem 2.75rem;
+}
+.contact-links li {
+  border-bottom: 1px solid var(--line);
+}
+.contact-links a {
+  display: block;
+  padding-block: 0.8rem;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+.contact-links a:hover {
+  color: var(--accent-text);
+}
+.hints {
+  margin-top: 0.9rem;
+  padding-left: 1.2rem;
+  color: var(--muted);
+  list-style: square;
+}
+.hints li + li {
+  margin-top: 0.35rem;
+}
+
+/* 8. Ekran, hareket, baskı --------------------------------- */
+@media (min-width: 60.01rem) {
+  .project-card.is-lead {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+  }
+  .project-card.is-lead .project-visual {
+    aspect-ratio: auto;
+    min-height: 28rem;
+  }
+  .project-card.is-lead .project-visual img {
+    position: absolute;
+    inset: 0;
+  }
+  .project-card.is-lead .project-body {
+    padding: 2.25rem;
+  }
+}
+
+@media (max-width: 60rem) {
+  .hero,
+  .cta-row,
+  .about-grid,
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+  .hero {
+    align-items: start;
+  }
+  .process {
+    grid-template-columns: 1fr;
+  }
+  .process li {
+    padding: 0 0 2rem 2.25rem;
+    margin-left: 1rem;
+    border-top: 0;
+    border-left: 2px solid var(--line);
+  }
+  .process li:last-child {
+    border-color: transparent;
+  }
+  .process li::before {
+    top: -0.25rem;
+    left: calc(-1rem - 1px);
+  }
+}
+
+@media (max-width: 47rem) {
+  .social {
+    flex-direction: column-reverse;
+    align-items: flex-start;
+  }
+  .menu-toggle {
+    display: grid;
+  }
+  .site-nav {
+    position: absolute;
+    inset: 100% 0 auto;
+    display: none;
+    padding: 0.5rem 1.25rem 1.25rem;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .site-nav.is-open {
+    display: block;
+  }
+  .site-nav ul {
+    display: block;
+  }
+  .site-nav a {
+    padding-block: 0.9rem;
+    font-size: 1.15rem;
+  }
+  .panel-item {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.88rem;
+    hyphens: auto;
+    min-width: 0;
+  }
+  .panel-col {
+    min-width: 0;
+  }
+  .panel-text {
+    min-height: 4.8em;
+  }
+  .feature-grid,
+  .project-grid,
+  .interests {
+    grid-template-columns: 1fr;
+  }
+  .feature .project-visual,
+  .project-card .project-visual {
+    aspect-ratio: 1 / 1;
+  }
+  .project-card .project-visual img {
+    object-position: 76% 50%;
+  }
+  .project-visual figcaption {
+    padding: 3.5rem 1rem 0.9rem;
+    font-size: 1.05rem;
+  }
+  .skills > div,
+  .skills ul {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Sayfalar arası yumuşak geçiş (destekleyen tarayıcılarda) */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  .project-card:hover,
+  .project-card:hover img,
+  .feature:hover img {
+    transform: none;
+  }
+}
+
+@media print {
+  :root,
+  :root[data-theme="light"] {
+    --bg: #fff;
+    --surface: #fff;
+    --text: #000;
+    --muted: #333;
+    --line: #999;
+    --accent-text: #6b4300;
+  }
+  .site-nav,
+  .icon-button,
+  .button,
+  .cta,
+  .social,
+  .skip-link {
+    display: none !important;
+  }
+  .site-header {
+    position: static;
+  }
+  body {
+    font-size: 10.5pt;
+  }
+  h1 {
+    font-size: 20pt;
+  }
+  .section {
+    margin-top: 1.5rem;
+  }
+  .page-head {
+    padding-block: 1rem;
+  }
+}
